@@ -2,75 +2,114 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Business AI - Peinture",
-    page_icon="🎨"
+    page_title="MAISON PEINTURE",
+    page_icon="🎨",
+    layout="wide"
 )
 
-st.title("🎨 Business AI")
-st.subheader("Votre assistant peinture maison")
-st.write(
-    "Bonjour ! Nous proposons des services de peinture "
-    "intérieure et extérieure. Comment pouvons-nous vous aider ?"
-)
+st.markdown("""
+<style>
+.stApp {
+    background-color: #f7f5f0;
+}
+h1, h2, h3 {
+    color: #263b35;
+}
+.hero {
+    background: #263b35;
+    color: white;
+    padding: 55px 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+.hero h1 {
+    color: white;
+    font-size: 45px;
+}
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+</style>
+""", unsafe_allow_html=True)
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+st.markdown("""
+<div class="hero">
+<h1>MAISON PEINTURE</h1>
+<h3 style="color:#e8c99a;">Votre maison, notre savoir-faire</h3>
+<p>Peinture intérieure et extérieure à Savigny-sur-Orge et alentours.</p>
+</div>
+""", unsafe_allow_html=True)
 
-def repondre(question):
-    q = question.lower()
+st.write("")
+st.header("Bienvenue chez MAISON PEINTURE")
+st.write("""
+Nous vous accompagnons dans vos projets de peinture et de rénovation
+pour embellir et rafraîchir votre maison.
+""")
 
-    if any(m in q for m in ["bonjour", "salut", "hello"]):
-        return "Bonjour ! Bienvenue chez notre service de peinture. Que souhaitez-vous peindre ?"
+st.header("🎨 Nos services")
 
-    elif any(m in q for m in ["intérieur", "interieur", "chambre", "salon"]):
-        return "Nous réalisons la peinture intérieure : salons, chambres, cuisines, couloirs et autres pièces."
+col1, col2 = st.columns(2)
 
-    elif any(m in q for m in ["extérieur", "exterieur", "façade", "facade"]):
-        return "Nous proposons la peinture extérieure : façades, murs et autres surfaces adaptées."
+with col1:
+    st.subheader("Peinture intérieure")
+    st.write("Salons, chambres, cuisines, murs et plafonds.")
 
-    elif any(m in q for m in ["prix", "tarif", "coût", "cout", "devis"]):
-        return "Le prix dépend de la surface, de l'état des murs et du type de peinture. Donnez-nous ces informations pour préparer une demande de devis."
+with col2:
+    st.subheader("Peinture extérieure")
+    st.write("Façades, murs extérieurs et volets.")
 
-    elif any(m in q for m in ["rendez-vous", "rendez vous", "disponible"]):
-        return "Pour demander un rendez-vous, indiquez votre ville et vos disponibilités."
+st.subheader("Rénovation et préparation")
+st.write("""
+- Rafraîchissement des surfaces
+- Rebouchage des imperfections
+- Préparation des murs
+- Travaux de finition
+""")
 
-    elif any(m in q for m in ["contact", "téléphone", "telephone"]):
-        return "Nos coordonnées seront ajoutées ici prochainement."
+st.header("🖼️ Nos réalisations")
+st.info("Photo 1 : ................................")
+st.info("Photo 2 : ................................")
+st.info("Photo 3 : ................................")
 
-    elif any(m in q for m in ["merci"]):
-        return "Avec plaisir ! À bientôt."
+st.header("📍 Notre zone d'intervention")
+st.write("Ville principale : Savigny-sur-Orge")
+st.write("Autres villes : ................................")
 
-    else:
-        return "Je peux vous renseigner sur la peinture intérieure, extérieure, les devis et les rendez-vous. Que souhaitez-vous savoir ?"
+st.header("📞 Nos coordonnées")
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.write(message["content"])
+st.write("Nom du responsable : ................................")
+st.write("Téléphone : ................................")
+st.write("E-mail : ................................")
+st.write("Adresse : ................................")
+st.write("Horaires : ................................")
 
-question = st.chat_input("Écrivez votre question ici...")
+st.header("📝 Demander un devis")
 
-if question:
-    st.session_state.messages.append({
-        "role": "user",
-        "content": question
-    })
+with st.form("devis"):
+    nom = st.text_input("Nom et prénom")
+    telephone = st.text_input("Téléphone")
+    adresse = st.text_input("Adresse du chantier")
+    travaux = st.selectbox(
+        "Type de travaux",
+        ["Peinture intérieure", "Peinture extérieure",
+         "Rénovation", "Autre"]
+    )
+    surface = st.text_input("Surface à peindre")
+    description = st.text_area("Description du projet")
+    date = st.text_input("Date souhaitée")
 
-    with st.chat_message("user"):
-        st.write(question)
+    envoyer = st.form_submit_button("Préparer ma demande")
 
-    answer = repondre(question)
+    if envoyer:
+        if nom and telephone:
+            st.success("Votre demande de démonstration a été remplie !")
+            st.write("Attention : ce formulaire de test n'envoie pas encore de message.")
+        else:
+            st.warning("Veuillez remplir votre nom et votre téléphone.")
 
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": answer
-    })
-
-    with st.chat_message("assistant"):
-        st.write(answer)
-
-with st.sidebar:
-    st.title("🎨 Nos services")
-    st.write("- Peinture intérieure")
-    st.write("- Peinture extérieure")
-    st.write("- Demandes de devis")
-    st.write("- Rendez-vous")
+st.divider()
+st.caption("© MAISON PEINTURE — Site de démonstration")
